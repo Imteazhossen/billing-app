@@ -5,11 +5,10 @@ const BillForm = ({ onGenerate }) => {
     customerName: "",
     email: "",
     phone: "",
+    bikeModel: "",
   });
 
-  const [items, setItems] = useState([
-    { product: "", quantity: 1, price: 0 },
-  ]);
+  const [items, setItems] = useState([{ product: "", quantity: 1, price: 0 }]);
 
   const handleCustomerChange = (e) => {
     setCustomer({ ...customer, [e.target.name]: e.target.value });
@@ -43,7 +42,7 @@ const BillForm = ({ onGenerate }) => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center to-red-100">
+    <div className="min-h-screen flex items-center justify-center bg-red-100">
       <form
         onSubmit={handleSubmit}
         className="card w-full max-w-xl bg-gradient-to-r from-slate-500 via-gray-500 to-slate-700 shadow-2xl p-6"
@@ -53,12 +52,11 @@ const BillForm = ({ onGenerate }) => {
           Enter customer & product details
         </p>
 
-        {/* Customer Info */}
         <div className="grid grid-cols-1 gap-4">
           <input
             name="customerName"
             placeholder="Customer Name"
-            className="input input-bordered"
+            className="input input-bordered bg-red-50 text-black"
             required
             onChange={handleCustomerChange}
           />
@@ -67,7 +65,7 @@ const BillForm = ({ onGenerate }) => {
             name="email"
             type="email"
             placeholder="Email"
-            className="input input-bordered"
+            className="input input-bordered bg-red-50 text-black"
             required
             onChange={handleCustomerChange}
           />
@@ -75,7 +73,16 @@ const BillForm = ({ onGenerate }) => {
           <input
             name="phone"
             placeholder="Phone Number"
-            className="input input-bordered"
+            className="input input-bordered bg-red-50 text-black"
+            required
+            onChange={handleCustomerChange}
+          />
+
+          {/* NEW FIELD */}
+          <input
+            name="bikeModel"
+            placeholder="Bike Model"
+            className="input input-bordered bg-red-50 text-black"
             required
             onChange={handleCustomerChange}
           />
@@ -88,7 +95,7 @@ const BillForm = ({ onGenerate }) => {
             <input
               name="product"
               placeholder="Product"
-              className="input input-bordered"
+              className="input input-bordered bg-red-50 text-black"
               required
               onChange={(e) => handleItemChange(index, e)}
             />
@@ -98,7 +105,7 @@ const BillForm = ({ onGenerate }) => {
               type="number"
               min="1"
               placeholder="Qty"
-              className="input input-bordered"
+              className="input input-bordered bg-red-50 text-black"
               onChange={(e) => handleItemChange(index, e)}
             />
 
@@ -106,7 +113,7 @@ const BillForm = ({ onGenerate }) => {
               name="price"
               type="number"
               placeholder="Price"
-              className="input input-bordered"
+              className="input input-bordered bg-red-50 text-black"
               onChange={(e) => handleItemChange(index, e)}
             />
 
@@ -124,7 +131,7 @@ const BillForm = ({ onGenerate }) => {
 
         <button
           type="button"
-          className="btn btn-outline btn-primary w-full"
+          className="btn btn-outline btn-error w-full text-red-950"
           onClick={addItem}
         >
           + Add Product

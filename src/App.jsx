@@ -7,11 +7,11 @@ const App = () => {
   const [sales, setSales] = useState([]);
 
   const handleGenerateBill = (bill) => {
-    // Save sales for Excel
     const billSales = bill.items.map((item) => ({
       customerName: bill.customerName,
       email: bill.email,
       phone: bill.phone,
+      bikeModel: bill.bikeModel, // NEW FIELD
       product: item.product,
       quantity: item.quantity,
       total: item.quantity * item.price,
@@ -19,8 +19,7 @@ const App = () => {
 
     setSales((prev) => [...prev, ...billSales]);
 
-    // ✅ AUTO DOWNLOAD PDF
-    generatePDF(bill);
+    generatePDF(bill); // auto download PDF
   };
 
   return (
